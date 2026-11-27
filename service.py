@@ -473,10 +473,10 @@ VIDEO_MODELS_CONFIG = {
         "action_id": "genvideo_1_sec_bytedance_seedance2.0fast_{sound}_{resolution}",
         "action_id_i2v": "genvideo_1_sec_bytedance_custom_seedance2.0fast_{sound}_{frame_mode}_{resolution}",
         "credit_map": {
-            ("none", "480p"): 3,
-            ("none", "720p"): 6,
-            ("vendor", "480p"): 3,
-            ("vendor", "720p"): 6,
+            ("none", "480p"): 4,
+            ("none", "720p"): 8,
+            ("vendor", "480p"): 4,
+            ("vendor", "720p"): 8,
         },
         "reference_media_limit": {
             "supported_types": ["image", "video"],
@@ -505,10 +505,10 @@ VIDEO_MODELS_CONFIG = {
         "action_id": "genvideo_1_sec_bytedance_seedance2.0mini_{sound}_{resolution}",
         "action_id_i2v": "genvideo_1_sec_bytedance_custom_seedance2.0mini_{sound}_{frame_mode}_{resolution}",
         "credit_map": {
-            ("none", "480p"): 2,
-            ("none", "720p"): 4,
-            ("vendor", "480p"): 2,
-            ("vendor", "720p"): 4,
+            ("none", "480p"): 3,
+            ("none", "720p"): 5,
+            ("vendor", "480p"): 3,
+            ("vendor", "720p"): 5,
         },
         "reference_media_limit": {
             "supported_types": ["image", "video"],
@@ -537,13 +537,13 @@ VIDEO_MODELS_CONFIG = {
         "action_id": "genvideo_1_sec_bytedance_seedance2.0std_{sound}_{resolution}",
         "action_id_i2v": "genvideo_1_sec_bytedance_custom_seedance2.0std_{sound}_{frame_mode}_{resolution}",
         "credit_map": {
-            ("none", "480p"): 4,
-            ("none", "720p"): 8,
-            ("none", "1080p"): 18,
+            ("none", "480p"): 5,
+            ("none", "720p"): 10,
+            ("none", "1080p"): 20,
             ("none", "4K"): 40,
-            ("vendor", "480p"): 4,
-            ("vendor", "720p"): 8,
-            ("vendor", "1080p"): 18,
+            ("vendor", "480p"): 5,
+            ("vendor", "720p"): 10,
+            ("vendor", "1080p"): 20,
             ("vendor", "4K"): 40,
         },
         "reference_media_limit": {
@@ -573,11 +573,17 @@ VIDEO_MODELS_CONFIG = {
         "action_id": "genvideo_1_sec_bytedance_seedance2.5std_{sound}_{resolution}",
         "action_id_i2v": "genvideo_1_sec_bytedance_custom_seedance2.5std_{sound}_{frame_mode}_{resolution}",
         "credit_map": {
+            ("ReferenceToVideo", "none", "480p"): 7,
+            ("ReferenceToVideo", "none", "720p"): 15,
+            ("ReferenceToVideo", "none", "1080p"): 36,
+            ("ReferenceToVideo", "vendor", "480p"): 7,
+            ("ReferenceToVideo", "vendor", "720p"): 15,
+            ("ReferenceToVideo", "vendor", "1080p"): 36,
             ("none", "480p"): 6,
-            ("none", "720p"): 12,
+            ("none", "720p"): 14,
             ("none", "1080p"): 30,
             ("vendor", "480p"): 6,
-            ("vendor", "720p"): 12,
+            ("vendor", "720p"): 14,
             ("vendor", "1080p"): 30,
         },
         "reference_media_limit": {
@@ -715,6 +721,12 @@ VIDEO_MODELS_CONFIG = {
         "action_id": "genvideo_1_sec_alibaba_wan3.0_{sound}_{resolution}",
         "action_id_i2v": "genvideo_1_sec_alibaba_custom_wan3.0_{sound}_{frame_mode}_1080p",
         "credit_map": {
+            ("ReferenceToVideo", "none", "480p"): 3,
+            ("ReferenceToVideo", "none", "720p"): 6,
+            ("ReferenceToVideo", "none", "1080p"): 12,
+            ("ReferenceToVideo", "vendor", "480p"): 3,
+            ("ReferenceToVideo", "vendor", "720p"): 6,
+            ("ReferenceToVideo", "vendor", "1080p"): 12,
             ("none", "480p"): 3,
             ("none", "720p"): 5,
             ("none", "1080p"): 10,
@@ -839,11 +851,11 @@ VIDEO_MODELS_CONFIG = {
             ("TextToVideo", "none", "360p"): 2,
             ("TextToVideo", "none", "720p"): 5,
             ("TextToVideo", "none", "1080p"): 8,
-            ("TextToVideo", "none", "4k"): 8,
+            ("TextToVideo", "none", "4k"): 15,
             ("TextToVideo", "vendor", "360p"): 2,
             ("TextToVideo", "vendor", "720p"): 5,
             ("TextToVideo", "vendor", "1080p"): 8,
-            ("TextToVideo", "vendor", "4k"): 8,
+            ("TextToVideo", "vendor", "4k"): 15,
             ("ImageToVideo", "none", "360p"): 2,
             ("ImageToVideo", "none", "720p"): 5,
             ("ImageToVideo", "none", "1080p"): 8,
@@ -891,11 +903,11 @@ VIDEO_MODELS_CONFIG = {
         "action_id_i2v": "genvideo_1_sec_kling_custom_4.0std_{sound}_{frame_mode}_{resolution}",
         "credit_map": {
             ("TextToVideo", "none", "720p"): 9,
-            ("TextToVideo", "enable", "720p"): 11,
-            ("TextToVideo", "vendor", "720p"): 11,
+            ("TextToVideo", "enable", "720p"): 9,
+            ("TextToVideo", "vendor", "720p"): 9,
             ("TextToVideo", "none", "1080p"): 14,
-            ("TextToVideo", "enable", "1080p"): 16,
-            ("TextToVideo", "vendor", "1080p"): 16,
+            ("TextToVideo", "enable", "1080p"): 14,
+            ("TextToVideo", "vendor", "1080p"): 14,
             ("ImageToVideo", "none", "single", "720p"): 9,
             ("ImageToVideo", "enable", "single", "720p"): 9,
             ("ImageToVideo", "vendor", "single", "720p"): 9,
@@ -909,11 +921,11 @@ VIDEO_MODELS_CONFIG = {
             ("ImageToVideo", "enable", "startend", "1080p"): 14,
             ("ImageToVideo", "vendor", "startend", "1080p"): 14,
             ("none", "720p"): 9,
-            ("vendor", "720p"): 11,
-            ("enable", "720p"): 11,
+            ("vendor", "720p"): 9,
+            ("enable", "720p"): 9,
             ("none", "1080p"): 14,
-            ("vendor", "1080p"): 16,
-            ("enable", "1080p"): 16,
+            ("vendor", "1080p"): 14,
+            ("enable", "1080p"): 14,
         },
     },
 "kling_3_0": {
@@ -1188,8 +1200,8 @@ VIDEO_MODELS_CONFIG = {
         "action_id": "genvideo_1_sec_vidu_q2_{sound}_{resolution}",
         "action_id_i2v": "genvideo_1_sec_vidu_custom_q2pro_{sound}_{frame_mode}",
         "credit_map": {
-            ("ImageToVideo", "none", "1080p"): 3,
-            ("ImageToVideo", "vendor", "1080p"): 3,
+            ("ImageToVideo", "none", "1080p"): 5,
+            ("ImageToVideo", "vendor", "1080p"): 5,
             ("TextToVideo", "none", "540p"): 1,
             ("TextToVideo", "none", "720p"): 2,
             ("TextToVideo", "none", "1080p"): 3,
@@ -1253,10 +1265,10 @@ VIDEO_MODELS_CONFIG = {
         "credit_map": {
             ("ImageToVideo", "none", "540p"): 3,
             ("ImageToVideo", "none", "720p"): 3,
-            ("ImageToVideo", "none", "1080p"): 3,
+            ("ImageToVideo", "none", "1080p"): 5,
             ("ImageToVideo", "vendor", "540p"): 3,
             ("ImageToVideo", "vendor", "720p"): 3,
-            ("ImageToVideo", "vendor", "1080p"): 3,
+            ("ImageToVideo", "vendor", "1080p"): 5,
             ("TextToVideo", "none", "540p"): 1,
             ("TextToVideo", "none", "720p"): 2,
             ("TextToVideo", "none", "1080p"): 3,
@@ -1419,6 +1431,15 @@ VIDEO_MODELS_CONFIG = {
             "480p": "genvideo_1_sec_minimax_custom_minimaxh3max_{sound}_{frame_mode}_480p",
         },
         "credit_map": {
+            ("ReferenceToVideo", "none", "480p"): 6,
+            ("ReferenceToVideo", "vendor", "480p"): 6,
+            ("ReferenceToVideo", "enable", "480p"): 6,
+            ("ReferenceToVideo", "none", "768p"): 9,
+            ("ReferenceToVideo", "vendor", "768p"): 9,
+            ("ReferenceToVideo", "enable", "768p"): 9,
+            ("ReferenceToVideo", "none", "2k"): 15,
+            ("ReferenceToVideo", "vendor", "2k"): 15,
+            ("ReferenceToVideo", "enable", "2k"): 15,
             ("none", "480p"): 3,
             ("vendor", "480p"): 3,
             ("enable", "480p"): 3,
@@ -2013,40 +2034,88 @@ def encrypt_myedit_aes_gcm_hex(aes_key: bytes, raw_bytes: bytes, timestamp_ms: i
     return cipher_bytes.hex()
 
 def get_subscription_token(member_token: str) -> str:
+    # subscriptions/auth istekleri, yeni hesap açılışlarında (500 'Unable to get total space')
+    # veya anlık istek çakışmalarında (429 'Too many requests') geçici hatalar verebilir.
+    # Görevin hemen düşmemesi için 5 saniye arayla maksimum 3 kez denenir.
+    max_retries = 3
+    retry_delay_sec = 5
+
     rsa_pub_key = get_myedit_rsa_public_key()
-    aes_key = AESGCM.generate_key(bit_length=256)
-    ts_ms = int(time.time() * 1000)
+    last_resp = None
 
-    key_param = rsa_encrypt_aes_key(rsa_pub_key, aes_key)
-    cl_sid_json = json.dumps({"cl_sid": [SID_AOL_POL]}, separators=(',', ':'))
-    receipt_param = encrypt_myedit_aes_gcm(aes_key, cl_sid_json, ts_ms, 0)
+    for attempt in range(max_retries):
+        aes_key = AESGCM.generate_key(bit_length=256)
+        ts_ms = int(time.time() * 1000)
 
-    headers = {
-        "User-Agent": HEADERS["User-Agent"],
-        "Authorization": f"Bearer {member_token}",
-        "Content-Type": "application/json",
-        "Origin": "https://myedit.online",
-        "Referer": "https://myedit.online/",
-    }
-    body = {
-        "product": "myedit",
-        "version": "3.9.0",
-        "versiontype": "3.9.0",
-        "platform": "web",
-        "receipt": receipt_param,
-        "key": key_param,
-        "timestamp": ts_ms,
-    }
-    resp = requests.post(SUB_AUTH_URL, json=body, headers=headers, timeout=30)
-    if resp.status_code == 401:
-        raise AuthExpiredError(f"Auth token expired on subscriptions/auth: {resp.text}")
-    if resp.status_code == 403:
-        raise CreditExhaustedError(f"Subscription auth forbidden/exhausted: {resp.text}")
-    resp.raise_for_status()
-    return resp.json()["subscription_token"]
+        key_param = rsa_encrypt_aes_key(rsa_pub_key, aes_key)
+        cl_sid_json = json.dumps({"cl_sid": [SID_AOL_POL]}, separators=(',', ':'))
+        receipt_param = encrypt_myedit_aes_gcm(aes_key, cl_sid_json, ts_ms, 0)
+
+        headers = {
+            "User-Agent": HEADERS["User-Agent"],
+            "Authorization": f"Bearer {member_token}",
+            "Content-Type": "application/json",
+            "Origin": "https://myedit.online",
+            "Referer": "https://myedit.online/",
+        }
+        body = {
+            "product": "myedit",
+            "version": "3.9.0",
+            "versiontype": "3.9.0",
+            "platform": "web",
+            "receipt": receipt_param,
+            "key": key_param,
+            "timestamp": ts_ms,
+        }
+
+        try:
+            resp = requests.post(SUB_AUTH_URL, json=body, headers=headers, timeout=30)
+            last_resp = resp
+
+            # 401 token süresi bitti ve 403 kredi bitti durumları beklemeksizin hesap değişimine yönlendirilir
+            if resp.status_code == 401:
+                raise AuthExpiredError(f"Auth token expired on subscriptions/auth: {resp.text}")
+            if resp.status_code == 403:
+                raise CreditExhaustedError(f"Subscription auth forbidden/exhausted: {resp.text}")
+
+            if resp.status_code == 200:
+                data = resp.json()
+                if "subscription_token" in data:
+                    return data["subscription_token"]
+
+            # 429 (rate-limit) veya 500 (geçici bulut alanı senkronizasyon) hatasında 5 sn bekle ve tekrar dene
+            if resp.status_code in (429, 500, 502, 503, 504):
+                if attempt < max_retries - 1:
+                    print(f"[SUB_AUTH] Geçici sunucu cevabı ({resp.status_code}). {retry_delay_sec} sn sonra tekrar deneniyor ({attempt+1}/{max_retries})...")
+                    time.sleep(retry_delay_sec)
+                    continue
+
+            resp.raise_for_status()
+            return resp.json()["subscription_token"]
+
+        except (AuthExpiredError, CreditExhaustedError):
+            raise
+        except requests.exceptions.RequestException as e:
+            if attempt < max_retries - 1:
+                print(f"[SUB_AUTH] Bağlantı hatası ({e}). {retry_delay_sec} sn sonra tekrar deneniyor ({attempt+1}/{max_retries})...")
+                time.sleep(retry_delay_sec)
+                continue
+            raise
+
+    if last_resp is not None:
+        last_resp.raise_for_status()
+    raise RuntimeError("subscriptions/auth token 3 deneme sonucunda alınamadı.")
+
 
 def format_error_code(error) -> str:
     """Returns strictly the HTTP status code (e.g. '429', '500', '503', '504') for client/frontend log visibility."""
+    print(f"\n[KONSOL HATA DETAYI] -> {repr(error)}", flush=True)
+    if hasattr(error, 'response') and error.response is not None:
+        try:
+            print(f"[SUNUCU CEVAP METNİ] -> {error.response.text}", flush=True)
+        except Exception:
+            pass
+
     if not error:
         return "500"
     if isinstance(error, requests.exceptions.RequestException):
@@ -2061,6 +2130,7 @@ def format_error_code(error) -> str:
     if "timeout" in err_str.lower():
         return "504"
     return "500"
+
 
 def decrypt_downloaded_media(url: str, aes_key: bytes, enc_key_b64: str, enc_iv_b64: str, init_ts_ms: int, output_path: str = "output.bin"):
     try:
@@ -2224,18 +2294,22 @@ def resolve_video_action_and_credit(
             action_id_str = model_data["action_id"].format(sound=action_id_sound, resolution=resolution)
 
     credit_cost = None
-    if action_id_str in CYBERLINK_ACTION_CREDITS:
+    credit_map = model_data.get("credit_map")
+    if credit_map:
+        sound_key = str(sound).lower()
+        alt_sound = {"on": "vendor", "auto": "vendor", "enable": "vendor", "off": "none"}.get(sound_key, sound_key)
+        for s_candidate in (sound, sound_key, alt_sound):
+            credit_cost = credit_map.get((effect_mode, s_candidate, frame_mode, resolution))
+            if credit_cost is None:
+                credit_cost = credit_map.get((effect_mode, s_candidate, resolution))
+            if credit_cost is None:
+                credit_cost = credit_map.get((s_candidate, resolution))
+            if credit_cost is not None:
+                break
+    if credit_cost is None and action_id_str in CYBERLINK_ACTION_CREDITS:
         credit_cost = CYBERLINK_ACTION_CREDITS[action_id_str]
-    else:
-        credit_map = model_data.get("credit_map")
-        if credit_map:
-            credit_cost = credit_map.get((effect_mode, sound, frame_mode, resolution))
-            if credit_cost is None:
-                credit_cost = credit_map.get((effect_mode, sound, resolution))
-            if credit_cost is None:
-                credit_cost = credit_map.get((sound, resolution))
-        if credit_cost is None:
-            credit_cost = model_data.get("credit", 3)
+    if credit_cost is None:
+        credit_cost = model_data.get("credit", 3)
 
     return action_id_str, credit_cost
 
@@ -3026,15 +3100,117 @@ def generate_ai_video_service(
     return {"status": "Timeout", "reference_urls": uploaded_reference_urls}
 
 # ==============================================================================
-# service.py ACCOUNT CACHE & REUSE SYSTEM
+# ACCOUNT CACHE & REUSE SYSTEM (CONFIGURABLE)
 # ==============================================================================
 
+ACCOUNT_CONFIG = {
+    # İki yeni hesap açılışı arasındaki minimum bekleme süresi (0 = bekleme yok):
+    "account_creation_interval_sec": 0,
+
+    # İki görev gönderimi arasındaki minimum bekleme süresi (0 = bekleme yok):
+    "task_interval_sec": 0,
+
+    # Yeni hesap açma başarısız olursa maksimum deneme sayısı:
+    "max_create_retries": 3,
+
+    # Başarısız hesap açma denemeleri arasındaki bekleme süresi (0 = bekleme yok):
+    "create_retry_delay_sec": 0,
+
+    # Hata durumlarında YENİ HESAP AÇMAYA geçmeden önceki bekleme süresi (0 = bekleme yok):
+    "error_rotation_delay_sec": 0,
+}
 
 ACTIVE_ACCOUNTS = {} # {api_key_id: {"email": email, "password": password, "member_token": token, "timestamp": time.time()}}
 ACCOUNT_LOCK = threading.Lock()
 
+# Her API anahtari icin hesap acma surecini kilitleyen mekanizma
+ACCOUNT_CREATION_LOCKS = {}
+CREATION_LOCK_MUTEX = threading.Lock()
+
+LAST_ACCOUNT_CREATION_TIME = {} # {api_key_id: timestamp}
+ACCOUNT_TIME_LOCK = threading.Lock()
+
+LAST_TASK_DISPATCH_TIME = {} # {api_key_id: timestamp}
+TASK_DISPATCH_LOCKS = {} # {api_key_id: threading.Lock()}
+TASK_LOCK_MUTEX = threading.Lock()
+
+def get_task_dispatch_lock(api_key_id):
+    """Her api_key_id icin ozel bir gorev gonderim sirasi kilidi doner."""
+    with TASK_LOCK_MUTEX:
+        if api_key_id not in TASK_DISPATCH_LOCKS:
+            TASK_DISPATCH_LOCKS[api_key_id] = threading.Lock()
+        return TASK_DISPATCH_LOCKS[api_key_id]
+
+LAST_ERROR_TIME = {} # {api_key_id: timestamp}
+ERROR_TIME_LOCK = threading.Lock()
+
+def record_error_rotation_time(api_key_id):
+    """Hata zamanını kaydeder."""
+    with ERROR_TIME_LOCK:
+        LAST_ERROR_TIME[api_key_id] = time.time()
+
+def wait_for_error_rotation_delay(api_key_id):
+    """Hata durumunda yeni hesap açmaya geçmeden önce en az error_rotation_delay_sec bekleme sağlar."""
+    interval = ACCOUNT_CONFIG.get("error_rotation_delay_sec", 0)
+    if interval <= 0:
+        return
+    with ERROR_TIME_LOCK:
+        last_time = LAST_ERROR_TIME.get(api_key_id, 0)
+        elapsed = time.time() - last_time
+        wait_sec = interval - elapsed if elapsed < interval else 0
+    if wait_sec > 0:
+        print(f"[ACCOUNT] Hata sonrası yeni hesap açılışı bekleme kuralı ({interval}s). {wait_sec:.1f} saniye bekleniyor...")
+        time.sleep(wait_sec)
+
+def wait_for_account_creation_interval(api_key_id):
+    """İki yeni hesap açılışı arasında en az account_creation_interval_sec bekleme sağlar (kilit dışı uyur)."""
+    interval = ACCOUNT_CONFIG.get("account_creation_interval_sec", 0)
+    if interval <= 0:
+        return
+    with ACCOUNT_TIME_LOCK:
+        last_time = LAST_ACCOUNT_CREATION_TIME.get(api_key_id, 0)
+        elapsed = time.time() - last_time
+        wait_sec = interval - elapsed if elapsed < interval else 0
+    if wait_sec > 0:
+        print(f"[ACCOUNT] İki hesap açılışı arası bekleme kuralı ({interval}s). {wait_sec:.1f} saniye bekleniyor...")
+        time.sleep(wait_sec)
+
+def record_account_creation_time(api_key_id):
+    """Başarılı hesap açılış zamanını kaydeder."""
+    with ACCOUNT_TIME_LOCK:
+        LAST_ACCOUNT_CREATION_TIME[api_key_id] = time.time()
+
+def wait_for_task_interval(api_key_id):
+    """İki görev gönderimi arasında en az task_interval_sec bekleme sağlar.
+    Aynı API anahtarına ait paralel görevlerin aynı anda MyEdit'e vurmasını engellemek için
+    görev kilidi (task_dispatch_lock) ile sıraya sokar.
+    """
+    interval = ACCOUNT_CONFIG.get("task_interval_sec", 60)
+    if interval <= 0:
+        return
+
+    task_lock = get_task_dispatch_lock(api_key_id)
+    with task_lock:
+        last_time = LAST_TASK_DISPATCH_TIME.get(api_key_id, 0)
+        elapsed = time.time() - last_time
+        wait_sec = interval - elapsed if elapsed < interval else 0
+        if wait_sec > 0:
+            print(f"[TASK] Görevler arası bekleme kuralı ({interval}s). {wait_sec:.1f} saniye bekleniyor...")
+            time.sleep(wait_sec)
+        LAST_TASK_DISPATCH_TIME[api_key_id] = time.time()
+
+
+def get_creation_lock(api_key_id):
+    """Her api_key_id icin ozel bir hesap acma kilidi doner."""
+    with CREATION_LOCK_MUTEX:
+        if api_key_id not in ACCOUNT_CREATION_LOCKS:
+            ACCOUNT_CREATION_LOCKS[api_key_id] = threading.Lock()
+        return ACCOUNT_CREATION_LOCKS[api_key_id]
+
+
 def mark_account_exhausted(api_key_id, email):
     """Marks an account as used=1 (credits exhausted) in the database and removes it from active cache."""
+    record_error_rotation_time(api_key_id)
     with ACCOUNT_LOCK:
         if api_key_id in ACTIVE_ACCOUNTS and ACTIVE_ACCOUNTS[api_key_id].get("email") == email:
             del ACTIVE_ACCOUNTS[api_key_id]
@@ -3132,12 +3308,12 @@ def get_or_create_active_account(api_key_id, task_id=None, force_new=False):
     # 2. Check if DB has the most recently created valid account (ORDER BY id DESC)
     if not force_new:
         try:
-            query = 'SELECT email, password FROM accounts WHERE api_key_id = %s ORDER BY id DESC LIMIT 1' if db.DB_TYPE == 'postgresql' else 'SELECT email, password FROM accounts WHERE api_key_id = ? ORDER BY id DESC LIMIT 1'
+            query = 'SELECT email, password FROM accounts WHERE api_key_id = %s AND used = 0 ORDER BY id DESC LIMIT 1' if db.DB_TYPE == 'postgresql' else 'SELECT email, password FROM accounts WHERE api_key_id = ? AND used = 0 ORDER BY id DESC LIMIT 1'
             db_acc = db._execute_query(query, (api_key_id,), fetch_one=True)
             if db_acc and db_acc.get("email") and db_acc.get("password"):
                 email = db_acc["email"]
                 password = db_acc["password"]
-                print(f"[ACCOUNT] Found latest account in DB: {email}. Attempting login...")
+                print(f"[ACCOUNT] Found valid account in DB: {email}. Attempting login...")
                 login_res = login(email, password)
                 if login_res.get("status") == "SUCCESS" and "info" in login_res:
                     member_token = login_res["info"].get("memberToken")
@@ -3160,38 +3336,83 @@ def get_or_create_active_account(api_key_id, task_id=None, force_new=False):
                                 pass
                         return member_token, acc_data
                 else:
-                    print(f"[ACCOUNT] Login failed for DB account ({email}). Registering a fresh new account...")
+                    print(f"[ACCOUNT] Login failed for DB account ({email}). Marking used=1...")
+                    record_error_rotation_time(api_key_id)
+                    try:
+                        if db.DB_TYPE == 'postgresql':
+                            db._execute_query('UPDATE accounts SET used = 1 WHERE api_key_id = %s AND email = %s', (api_key_id, email))
+                        else:
+                            db._execute_query('UPDATE accounts SET used = 1 WHERE api_key_id = ? AND email = ?', (api_key_id, email))
+                    except Exception:
+                        pass
         except Exception as e:
             print(f"[ACCOUNT] Error retrieving DB account: {e}")
 
-    # 3. Create a fresh account via temp-mail
-    for attempt in range(5):
-        print(f"[ACCOUNT] Registering new account for api_key_id={api_key_id} (attempt {attempt+1}/5)...")
-        member_token, email = create_myedit_account_wrapper(api_key_id)
-        if member_token and email:
-            password = "CyberLink123!"
-            acc_data = {
-                "email": email,
-                "password": password,
-                "member_token": member_token,
-                "timestamp": time.time()
-            }
-            with ACCOUNT_LOCK:
-                ACTIVE_ACCOUNTS[api_key_id] = acc_data
+    # 3. Create a fresh account via temp-mail (kilitli ve beklemeli)
+    creation_lock = get_creation_lock(api_key_id)
+    with creation_lock:
+        # DOUBLE-CHECK: Bekleyen diger istekler icin kontrol
+        is_waiting_request = False
+        acc = None
+        with ACCOUNT_LOCK:
+            if api_key_id in ACTIVE_ACCOUNTS:
+                candidate = ACTIVE_ACCOUNTS[api_key_id]
+                if candidate.get("member_token") and candidate.get("email"):
+                    acc = candidate
+                    is_waiting_request = True
+
+        # Sırada bekleyen istek uyandığında hazır hesabı devralır (görevler arası bekleme wait_for_task_interval ile yönetilir)
+        if is_waiting_request and acc:
+            print(f"[ACCOUNT] Sırada bekleyen istek uyandı. Aktif hesap devralınıyor: {acc['email']}")
             if task_id:
                 try:
                     if db.DB_TYPE == 'postgresql':
-                        db._execute_query('UPDATE tasks SET account_email = %s WHERE task_id = %s', (email, task_id))
+                        db._execute_query('UPDATE tasks SET account_email = %s WHERE task_id = %s', (acc['email'], task_id))
                     else:
-                        db._execute_query('UPDATE tasks SET account_email = ? WHERE task_id = ?', (email, task_id))
+                        db._execute_query('UPDATE tasks SET account_email = ? WHERE task_id = ?', (acc['email'], task_id))
                 except Exception:
                     pass
-            return member_token, acc_data
-        if attempt < 4:
-            print(f"[ACCOUNT] Registration attempt {attempt+1} failed. Waiting 10s before retry...")
-            time.sleep(10)
+            return acc["member_token"], acc
+
+        # Hata sonrası yeni hesap açılışı öncesi bekleme kuralı
+        wait_for_error_rotation_delay(api_key_id)
+
+        # İki YENİ hesap açılışı arasında en az account_creation_interval_sec bekleme kuralı
+        wait_for_account_creation_interval(api_key_id)
+
+        # Sadece sırada 1. olan istek temp-mail ile yeni hesap açar
+        max_retries = ACCOUNT_CONFIG.get("max_create_retries", 3)
+        retry_delay = ACCOUNT_CONFIG.get("create_retry_delay_sec", 0)
+        for attempt in range(max_retries):
+            print(f"[ACCOUNT] Registering new account for api_key_id={api_key_id} (attempt {attempt+1}/{max_retries})...")
+            member_token, email = create_myedit_account_wrapper(api_key_id)
+            if member_token and email:
+                record_account_creation_time(api_key_id)
+                password = "CyberLink123!"
+                acc_data = {
+                    "email": email,
+                    "password": password,
+                    "member_token": member_token,
+                    "timestamp": time.time()
+                }
+                with ACCOUNT_LOCK:
+                    ACTIVE_ACCOUNTS[api_key_id] = acc_data
+                if task_id:
+                    try:
+                        if db.DB_TYPE == 'postgresql':
+                            db._execute_query('UPDATE tasks SET account_email = %s WHERE task_id = %s', (email, task_id))
+                        else:
+                            db._execute_query('UPDATE tasks SET account_email = ? WHERE task_id = ?', (email, task_id))
+                    except Exception:
+                        pass
+                return member_token, acc_data
+            if attempt < max_retries - 1:
+                if retry_delay > 0:
+                    print(f"[ACCOUNT] Registration attempt {attempt+1} failed. Waiting {retry_delay}s before retry...")
+                    time.sleep(retry_delay)
 
     return None, None
+
 
 def deduct_api_key_quota(api_key_id, task_id=None, amount=1):
     """Deducts `amount` (e.g. 15 for images, 50/55 for videos) accounts/quotas from the API key's available accounts upon successful task completion.
@@ -3408,6 +3629,9 @@ def process_image_task(task_id, params, api_key_id):
                     "end_frame": params.get('end_frame')
                 })
                 db.update_task_token(task_id, token_data)
+
+                # Görevler arası bekleme kuralı
+                wait_for_task_interval(api_key_id)
 
                 result = generate_ai_image_service(
                     member_token=member_token,
@@ -3626,6 +3850,7 @@ def process_video_task(task_id, params, api_key_id):
                 if model == "sora_2_std" and current_input_mode == "TextToVideo" and not current_source_image_path:
                     try:
                         print(f"[SORA-2] Auto-generating initial frame for Text-to-Video task {task_id}...")
+                        wait_for_task_interval(api_key_id)
                         t2i_res = generate_ai_image_service(
                             member_token=member_token,
                             user_prompt=prompt,
@@ -3647,6 +3872,9 @@ def process_video_task(task_id, params, api_key_id):
                                 current_input_mode = "ImageToVideo"
                     except Exception as ex:
                         print(f"[SORA-2] Auto-frame generation error: {ex}")
+
+                # Görevler arası bekleme kuralı
+                wait_for_task_interval(api_key_id)
 
                 result = generate_ai_video_service(
                     member_token=member_token,
