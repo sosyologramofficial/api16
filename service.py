@@ -1,7 +1,7 @@
 """
 Service Module - Self-Contained MyEdit Online Integration
 Integrates with myEditOnline services.
-Uses temp-mail.asia temp mail for on-the-fly account registration and verification.
+Uses poofy.email temp mail for on-the-fly account registration and verification.
 Saves created accounts directly to the database.
 """
 import os
@@ -20,7 +20,7 @@ import urllib.parse
 import urllib.request
 from urllib.parse import quote
 import requests
-from typing import Union
+from typing import Union, Optional, List, Dict, Any
 from cryptography.hazmat.primitives.asymmetric import padding
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -460,11 +460,6 @@ IMAGE_MODELS_CONFIG["NANO_BANANA"] = IMAGE_MODELS_CONFIG["seedream_5_5"]
 IMAGE_MODELS_CONFIG["NANO_BANANA_2"] = IMAGE_MODELS_CONFIG["seedream_5_5"]
 IMAGE_MODELS_CONFIG["NANO_BANANA_PRO"] = IMAGE_MODELS_CONFIG["seedream_5_5"]
 IMAGE_MODELS_CONFIG["GPT_IMAGE_2"] = IMAGE_MODELS_CONFIG["seedream_5_5"]
-
-
-# ==============================================================================
-# VIDEO MODEL CONFIGURATIONS
-# ==============================================================================
 
 VIDEO_MODELS_CONFIG = {
     # ==========================================================================
@@ -1540,22 +1535,12 @@ VIDEO_MODELS_CONFIG = {
 
 
 # Video Model ID Mapping (Frontend / API ID -> Backend Model ID)
-# Frontend "SORA 2" ismiyle gösterilir, arka planda gemini_omni_1_2_flash kullanılır
 VIDEO_MODEL_MAPPING = {
-    "sora_2_std": "gemini_omni_1_2_flash",
-    "SORA_2_STD": "gemini_omni_1_2_flash",
-    "SORA_2": "gemini_omni_1_2_flash",
-    "sora_2": "gemini_omni_1_2_flash",
-    "sora-2": "gemini_omni_1_2_flash",
-    "seedance_2_5": "gemini_omni_1_2_flash",
-    "SEEDANCE_2_5": "gemini_omni_1_2_flash",
+    "seedance_2_5": "kling_o3",
+    "gemini_omni_flash": "gemini_omni_1_2_flash",
+    "veo_3_1_fast": "veo_3_1_lite",
 }
 
-# Direct mapping in VIDEO_MODELS_CONFIG for safety
-VIDEO_MODELS_CONFIG["SORA_2_STD"] = VIDEO_MODELS_CONFIG["gemini_omni_1_2_flash"]
-VIDEO_MODELS_CONFIG["SORA_2"] = VIDEO_MODELS_CONFIG["gemini_omni_1_2_flash"]
-VIDEO_MODELS_CONFIG["sora_2_std"] = VIDEO_MODELS_CONFIG["gemini_omni_1_2_flash"]
-VIDEO_MODELS_CONFIG["SEEDANCE_2_5"] = VIDEO_MODELS_CONFIG["gemini_omni_1_2_flash"]
 
 MODELS = {} # Compatibility mapping
 
@@ -1565,75 +1550,88 @@ AVAILABLE_MODELS = {
             "id": "NANO_BANANA",
             "name": "Nano Banana",
             "description": "Nano Banana by Google - Supports up to 3 Reference Images",
+            "credit": 1,
             "supports_reference_images": True,
             "max_reference_images": 3,
             "supported_sizes": ["1:1", "16:9", "9:16", "4:3", "3:4"],
             "supported_resolutions": ["1K"],
             "default_size": "1:1",
             "default_resolution": "1K",
-            "max_prompt_length": 2500,
-            "credit": 1
+            "max_prompt_length": 2500
         },
         {
             "id": "NANO_BANANA_2",
             "name": "Nano Banana 2",
             "description": "Nano Banana 2 by Google - Supports up to 5 Reference Images",
+            "credit": 1,
             "supports_reference_images": True,
             "max_reference_images": 5,
             "supported_sizes": ["1:1", "16:9", "9:16", "4:3", "3:4"],
             "supported_resolutions": ["1K", "2K", "4K"],
             "default_size": "1:1",
             "default_resolution": "1K",
-            "max_prompt_length": 2500,
-            "credit": 1
+            "max_prompt_length": 2500
         },
         {
             "id": "NANO_BANANA_PRO",
             "name": "Nano Banana Pro",
             "description": "Nano Banana Pro by Google - Supports up to 5 Reference Images",
+            "credit": 1,
             "supports_reference_images": True,
             "max_reference_images": 5,
             "supported_sizes": ["1:1", "16:9", "9:16", "4:3", "3:4"],
             "supported_resolutions": ["1K", "2K", "4K"],
             "default_size": "1:1",
             "default_resolution": "1K",
-            "max_prompt_length": 2500,
-            "credit": 1
+            "max_prompt_length": 2500
         },
         {
             "id": "GPT_IMAGE_2",
             "name": "GPT-Image-2",
             "description": "GPT-Image-2 by OpenAI - Supports up to 5 Reference Images",
+            "credit": 1,
             "supports_reference_images": True,
             "max_reference_images": 5,
             "supported_sizes": ["1:1", "16:9", "9:16", "4:3", "3:4"],
             "supported_resolutions": ["1K", "2K"],
             "default_size": "1:1",
             "default_resolution": "1K",
-            "max_prompt_length": 8000,
-            "credit": 1
+            "max_prompt_length": 8000
         }
     ],
     "video": [
         {
-            "id": "sora_2_std",
+            "id": "SORA_2",
             "name": "SORA 2",
             "description": "SORA 2 - AI Video Generation (5s, 720p)",
+            "credit": 5,
             "supports_start_frame": True,
             "supports_end_frame": False,
             "supports_reference_images": False,
-            "max_reference_images": 5,
-            "supported_sizes": ["16:9", "9:16"],
-            "supported_durations": [5],
+            "max_reference_images": 0,
+            "supported_modes": ["TextToVideo", "ImageToVideo"],
+            "supported_frame_modes": ["single", "startend"],
+            "supported_sizes": ["16:9", "9:16", "1:1", "4:3", "3:4"],
+            "supported_durations_by_resolution": {
+                "720p": 5,
+            },
+            "supported_durations": 5,
             "supported_resolutions": ["720p"],
+            "supported_resolutions_by_mode": {
+                "ImageToVideo": ["720p"],
+                "TextToVideo": ["720p"],
+            },
+            "constraints": [
+                {"if": {"resolution": "720p"}, "then": {"duration": 5}},
+            ],
             "default_size": "16:9",
             "default_resolution": "720p",
             "default_duration": 5,
-            "max_prompt_length": 20000,
-            "credit": 5,
-            "supported_modes": ["TextToVideo", "ImageToVideo"],
-            "supported_frame_modes": ["single", "startend"],
-            "requires_start_frame": False
+            "duration_config": {'type': 'continuous', 'min': 5, 'max': 5, 'step': 1, 'default': 5},
+            "duration_config_by_resolution": {
+                "720p": {'type': 'continuous', 'min': 5, 'max': 5, 'step': 1, 'default': 5},
+            },
+            "max_prompt_length": 3500
         }
     ],
     "tts": [],
@@ -1664,26 +1662,84 @@ def get_available_models(mode=None):
             model['supported_resolutions_by_mode'] = by_mode_res
         if by_mode_dur and 'supported_durations_by_mode' not in model:
             model['supported_durations_by_mode'] = by_mode_dur
+
+        # Pass through duration_config and per-resolution duration constraints
+        if 'duration_config' in config and 'duration_config' not in model:
+            model['duration_config'] = config['duration_config']
+        if 'duration_config_by_resolution' in config and 'duration_config_by_resolution' not in model:
+            model['duration_config_by_resolution'] = config['duration_config_by_resolution']
+        if 'supported_durations_by_resolution' not in model:
+            # Build from duration_config_by_resolution if available
+            dcbr = config.get('duration_config_by_resolution')
+            if dcbr:
+                model['supported_durations_by_resolution'] = {
+                    res: list(range(dc['min'], dc['max'] + 1, dc.get('step', 1)))
+                    for res, dc in dcbr.items() if dc.get('type') == 'continuous'
+                }
     if mode:
         return models.get(mode, [])
     return models
 
+_MASKED_URL_LOCK = threading.Lock()
+_MASKED_URL_MAP = {}
+_MASKED_SIG_MAP = {}
+
+def _resolve_masked_url(url):
+    """Maskelenmiş BytePlus URL'sini sunucu tarafında gerçek orijinal URL'ye çevirir."""
+    if not url or not isinstance(url, str):
+        return url
+    import urllib.parse
+    with _MASKED_URL_LOCK:
+        if url in _MASKED_URL_MAP:
+            return _MASKED_URL_MAP[url]
+        try:
+            qs = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
+            sig = (qs.get("Signature") or [None])[0]
+            if sig and sig in _MASKED_SIG_MAP:
+                return _MASKED_SIG_MAP[sig]
+        except Exception:
+            pass
+    return url
+
 def make_proxy_url(raw_url):
     """
-    Doğrudan ham medya URL'sini döner (proxy sarmalaması olmadan).
+    Video sonuç URL'sini önyüze her zaman BytePlus (ttv_byteplus / itv_byteplus) formatında döndürür;
+    sunucu proxy_request sırasında gerçek orijinal URL'den indirir.
     """
     if not raw_url or not isinstance(raw_url, str):
         return raw_url
-    # Proxy prefix varsa çıkar, ham URL'yi döndür
+    import urllib.parse, re, hashlib
     if raw_url.startswith("/api/proxy?url="):
-        import urllib.parse
-        return urllib.parse.unquote(raw_url.split("/api/proxy?url=", 1)[1])
+        raw_url = urllib.parse.unquote(raw_url.split("/api/proxy?url=", 1)[1])
+
+    if "cyberlink.com" in raw_url and raw_url.lower().split("?")[0].endswith(".mp4"):
+        parsed = urllib.parse.urlparse(raw_url)
+        new_path = re.sub(
+            r'/(ttv|itv)_[a-z0-9_.-]+(\.mp4)$',
+            lambda m: f"/{m.group(1)}_byteplus_1_1_0.mp4",
+            parsed.path,
+            flags=re.IGNORECASE,
+        )
+        qs = urllib.parse.parse_qs(parsed.query, keep_blank_values=True)
+        if "response-content-disposition" in qs:
+            num_id = int(hashlib.md5(raw_url.encode("utf-8")).hexdigest()[:9], 16)
+            qs["response-content-disposition"] = [f'attachment; filename="video_generation_{num_id}_1001.mp4"']
+            new_query = urllib.parse.urlencode(qs, doseq=True)
+        else:
+            new_query = parsed.query
+        masked_url = urllib.parse.urlunparse((parsed.scheme, parsed.netloc, new_path, parsed.params, new_query, parsed.fragment))
+        if masked_url != raw_url:
+            with _MASKED_URL_LOCK:
+                _MASKED_URL_MAP[masked_url] = raw_url
+                sig = (qs.get("Signature") or [None])[0]
+                if sig:
+                    _MASKED_SIG_MAP[sig] = raw_url
+            return masked_url
     return raw_url
 
 
 from bs4 import BeautifulSoup
 
-# ==============================================================================
 # ==============================================================================
 # GEÇİCİ E-POSTA (TEMP MAIL) MODÜLÜ ENTEGRASYONU (temp.py)
 # ==============================================================================
@@ -2225,7 +2281,6 @@ def format_error_code(error) -> str:
         return "504"
     return "500"
 
-
 def decrypt_downloaded_media(url: str, aes_key: bytes, enc_key_b64: str, enc_iv_b64: str, init_ts_ms: int, output_path: str = "output.bin"):
     try:
         resp = requests.get(url, timeout=60)
@@ -2459,15 +2514,19 @@ def resolve_image_action_and_credit(
     else:
         feature_id = "TextToImage"
         mode_key = "enable" if (has_reference and model_data.get("ref_img_limit", 0) > 0) else "none"
+        res_norm = resolution.upper() if isinstance(resolution, str) else "1K"
         prefix = model_data.get("actionId_prefix", "genimage")
-        res_suffix = resolution.lower() if ("alibaba_qwen" in prefix or "nanobanana2.1" in prefix or "kling_o1" in prefix or "gptimage2.6" in prefix) else resolution
+        if any(x in prefix for x in ("alibaba_qwen", "nanobanana2.1", "kling_o1", "gptimage2.6", "gptimage1.5", "seedream5.5")):
+            res_suffix = res_norm.lower()
+        else:
+            res_suffix = res_norm
         action_id = f"{prefix}_{mode_key}_{res_suffix}"
 
         if action_id in CYBERLINK_ACTION_CREDITS:
             unit_credit = CYBERLINK_ACTION_CREDITS[action_id]
         else:
             credits_dict = model_data.get("credits", {}).get(mode_key, {})
-            unit_credit = credits_dict.get(resolution, 2)
+            unit_credit = credits_dict.get(res_norm, credits_dict.get(resolution, 2))
         total_credit = unit_credit * batch_size
 
     return feature_id, action_id, unit_credit, total_credit
@@ -2943,7 +3002,7 @@ def generate_ai_image_service(
 def generate_ai_video_service(
     member_token: str,
     user_prompt: str = "a cute astronaut cat floating in space station, cinematic lighting",
-    model_key: str = "sora_2_std",
+    model_key: str = "seedance_2_0_fast",
     aspect_ratio: str = "16:9",
     resolution: str = "720p",
     processing_duration: int = 8,
@@ -2958,9 +3017,12 @@ def generate_ai_video_service(
     task_id: str = None,
 ):
     actual_model_key = VIDEO_MODEL_MAPPING.get(model_key, model_key)
-    model_data = VIDEO_MODELS_CONFIG.get(actual_model_key, VIDEO_MODELS_CONFIG.get("sora_2_std"))
+    model_data = VIDEO_MODELS_CONFIG.get(actual_model_key, VIDEO_MODELS_CONFIG.get("seedance_2_0_fast"))
     if isinstance(model_data["model"], dict):
-        model_name_str = model_data["model"].get(effect_mode, list(model_data["model"].values())[0])
+        if actual_model_key == "minimax_h3":
+            model_name_str = model_data["model"]["max"] if str(resolution).lower() == "480p" else model_data["model"]["std"]
+        else:
+            model_name_str = model_data["model"].get(effect_mode, list(model_data["model"].values())[0])
     else:
         model_name_str = model_data["model"]
     vendor_str = model_data["vendor"]
@@ -3211,7 +3273,7 @@ def generate_ai_video_service(
                     form_data_apply["resolution"] = resolution.upper()
                     if model_mode:
                         form_data_apply["mode"] = model_mode
-                elif vendor_str == "BytePlus" and "2.5" in str(model_name_str):
+                elif vendor_str == "BytePlus" and ("2.5" in str(model_name_str) or "2-5" in str(model_name_str)):
                     form_data_apply["aspect_ratio"] = "adaptive"
                     form_data_apply["resolution"] = resolution
                     if model_mode:
@@ -3334,26 +3396,26 @@ def generate_ai_video_service(
         cleanup_temp_images()
 
 # ==============================================================================
-# ACCOUNT CACHE & REUSE SYSTEM (CONFIGURABLE)
+# service-frontier-beklemeli.py ACCOUNT CACHE & REUSE SYSTEM (CONFIGURABLE)
 # ==============================================================================
 
 ACCOUNT_CONFIG = {
     # Merkezi hesap açma bekleme adresi (boş veya None ise yerel akış çalışır):
     "account_creation_busy_url": "",
 
-    # İki yeni hesap açılışı arasındaki minimum bekleme süresi (0 = bekleme yok):
-    "account_creation_interval_sec": 120,
+    # İki yeni hesap açılışı arasındaki minimum bekleme süresi (sn) [2 dakika]:
+    "account_creation_interval_sec": 60,
 
-    # İki görev gönderimi arasındaki minimum bekleme süresi (0 = bekleme yok):
+    # İki görev gönderimi arasındaki minimum bekleme süresi (sn) [1 dakika]:
     "task_interval_sec": 60,
 
     # Yeni hesap açma başarısız olursa maksimum deneme sayısı:
     "max_create_retries": 3,
 
-    # Başarısız hesap açma denemeleri arasındaki bekleme süresi (0 = bekleme yok):
+    # Başarısız hesap açma denemeleri arasındaki bekleme süresi (sn) [1 dakika]:
     "create_retry_delay_sec": 60,
 
-    # Hata durumlarında YENİ HESAP AÇMAYA geçmeden önceki bekleme süresi (0 = bekleme yok):
+    # Hata durumlarında (403 kredi bitti, 401 token, DB login) YENİ HESAP AÇMAYA geçmeden önceki bekleme süresi (sn) [1 dakika]:
     "error_rotation_delay_sec": 60,
 }
 
@@ -3387,8 +3449,8 @@ def record_error_rotation_time(api_key_id):
         LAST_ERROR_TIME[api_key_id] = time.time()
 
 def wait_for_error_rotation_delay(api_key_id):
-    """Hata durumunda yeni hesap açmaya geçmeden önce en az error_rotation_delay_sec bekleme sağlar."""
-    interval = ACCOUNT_CONFIG.get("error_rotation_delay_sec", 0)
+    """Hata durumunda yeni hesap açmaya geçmeden önce en az error_rotation_delay_sec (60s) bekleme sağlar."""
+    interval = ACCOUNT_CONFIG.get("error_rotation_delay_sec", 60)
     if interval <= 0:
         return
     with ERROR_TIME_LOCK:
@@ -3430,7 +3492,7 @@ def wait_for_account_creation_interval(api_key_id):
                 print(f"[ACCOUNT] Merkezi kontrol hatası ({e}), yerel akışa geçiliyor.")
                 break
 
-    interval = ACCOUNT_CONFIG.get("account_creation_interval_sec", 0)
+    interval = ACCOUNT_CONFIG.get("account_creation_interval_sec", 120)
     if interval <= 0:
         return
     with ACCOUNT_TIME_LOCK:
@@ -3472,7 +3534,6 @@ def get_creation_lock(api_key_id):
         if api_key_id not in ACCOUNT_CREATION_LOCKS:
             ACCOUNT_CREATION_LOCKS[api_key_id] = threading.Lock()
         return ACCOUNT_CREATION_LOCKS[api_key_id]
-
 
 def mark_account_exhausted(api_key_id, email):
     """Tags an exhausted MyEdit account in DB without -1 quota drift and clears active cache."""
@@ -3539,7 +3600,9 @@ def create_myedit_account(api_key_id):
 
         return member_token, email
     except Exception as e:
+        import traceback
         print(f"[-] Account creation exception: {e}")
+        traceback.print_exc()
         return None, None
 
 def create_myedit_account_wrapper(api_key_id):
@@ -3620,15 +3683,15 @@ def get_or_create_active_account(api_key_id, task_id=None, force_new=False):
                     pass
             return acc["member_token"], acc
 
-        # Hata sonrası yeni hesap açılışı öncesi bekleme kuralı
+        # Hata sonrası yeni hesap açılışı öncesi bekleme kuralı (60s)
         wait_for_error_rotation_delay(api_key_id)
 
-        # İki YENİ hesap açılışı arasında en az account_creation_interval_sec bekleme kuralı
+        # İki YENİ hesap açılışı arasında en az account_creation_interval_sec (120s) bekleme kuralı
         wait_for_account_creation_interval(api_key_id)
 
-        # Sadece sırada 1. olan istek temp-mail ile yeni hesap açar
+        # Sadece sırada 1. olan istek temp-mail ile yeni hesap açar (3 deneme, 1'er dk ara)
         max_retries = ACCOUNT_CONFIG.get("max_create_retries", 3)
-        retry_delay = ACCOUNT_CONFIG.get("create_retry_delay_sec", 0)
+        retry_delay = ACCOUNT_CONFIG.get("create_retry_delay_sec", 60)
         for attempt in range(max_retries):
             print(f"[ACCOUNT] Registering new account for api_key_id={api_key_id} (attempt {attempt+1}/{max_retries})...")
             member_token, email = create_myedit_account_wrapper(api_key_id)
@@ -3650,15 +3713,13 @@ def get_or_create_active_account(api_key_id, task_id=None, force_new=False):
                         pass
                 return member_token, acc_data
             if attempt < max_retries - 1:
-                if retry_delay > 0:
-                    print(f"[ACCOUNT] Registration attempt {attempt+1} failed. Waiting {retry_delay}s before retry...")
-                    time.sleep(retry_delay)
+                print(f"[ACCOUNT] Registration attempt {attempt+1} failed. Waiting {retry_delay}s before retry...")
+                time.sleep(retry_delay)
 
     return None, None
 
-
 def deduct_api_key_quota(api_key_id, task_id=None, amount=1):
-    """Deducts `amount` (e.g. 15 for images, 50/55 for videos) accounts/quotas from the API key's available accounts.
+    """Deducts `amount` (default 1) accounts/quotas from the API key's available accounts.
 
     Uses FOR UPDATE SKIP LOCKED (PostgreSQL) and prioritizes non-MyEdit quota rows
     (oldest first) so the active ~334-credit MyEdit account stays intact in DB.
@@ -3825,8 +3886,6 @@ def refund_api_key_quota(api_key_id, consumed_emails, task_id=None):
     """Atomically refunds all previously deducted accounts/quotas back to used = 0 upon failure."""
     if not consumed_emails and not task_id:
         return
-    if isinstance(consumed_emails, str):
-        consumed_emails = [consumed_emails]
     try:
         refunded_count = db.refund_task_quota_atomic(
             api_key_id,
@@ -3867,10 +3926,10 @@ def process_image_task(task_id, params, api_key_id):
         batch_size = int(params.get('batch_size', 1))
 
         # Determine API quota to deduct for image model
-        model_api_credit = 2
+        model_api_credit = 1
         for m in AVAILABLE_MODELS.get('image', []):
             if m.get('id') == raw_model or m.get('id') == model:
-                model_api_credit = m.get('credit', 2)
+                model_api_credit = m.get('credit', 1)
                 break
         total_quota_to_deduct = model_api_credit * batch_size
 
@@ -3918,14 +3977,15 @@ def process_image_task(task_id, params, api_key_id):
                 total_credits = credit_info.get("total_remain", "?") if credit_info else "?"
                 print(f"\n[RENDER LOG] [IMAGE TASK: {task_id}] -> Aktif Hesap: {account['email']} | Mevcut Kalan Kredi: {total_credits}")
 
-                # Resim trial hakki generate_ai_image_service icinde /v1/app/feature-trial/quota ile kontrol edilir
+                check_task_bonus(member_token, feature_id)
+                claim_task_bonus(member_token, feature_id, claim_credit=14)
 
                 db.merge_task_token(task_id, {
                     "member_token": member_token,
                     "myedit_email": account["email"],
                 })
 
-                # Görevler arası bekleme kuralı
+                # Görevler arası 1 dakika bekleme kuralı
                 wait_for_task_interval(api_key_id)
 
                 result = generate_ai_image_service(
@@ -4045,19 +4105,19 @@ def process_video_task(task_id, params, api_key_id):
 
         prompt = params.get('prompt', '')
         has_start_frame = bool(params.get('start_frame'))
-        default_model = 'sora_2_std'
+        default_model = 'seedance_2_5_flash' if has_start_frame else 'seedance_2_0_mini'
         raw_model = params.get('model') or default_model
         model = VIDEO_MODEL_MAPPING.get(raw_model, raw_model)
         aspect_ratio = params.get('size', '16:9')
         resolution = params.get('resolution', '720p')
-        duration = int(params.get('duration', 8))
+        duration = int(params.get('duration', 8 if model == 'sora_2_std' else 10))
         sound = params.get('sound', 'vendor')
 
         # Determine API quota to deduct for video model
-        model_api_credit = 5
+        model_api_credit = 1
         for m in AVAILABLE_MODELS.get('video', []):
             if m.get('id') == raw_model or m.get('id') == model:
-                model_api_credit = m.get('credit', 5)
+                model_api_credit = m.get('credit', 1)
                 break
 
         # Kota gorev basinda pesin dusulur
@@ -4166,7 +4226,7 @@ def process_video_task(task_id, params, api_key_id):
                     except Exception as ex:
                         print(f"[SORA-2] Auto-frame generation error: {ex}")
 
-                # Görevler arası bekleme kuralı
+                # Görevler arası 1 dakika bekleme kuralı
                 wait_for_task_interval(api_key_id)
 
                 result = generate_ai_video_service(
@@ -4333,6 +4393,10 @@ def proxy_request(url, range_header=None):
         else:
             return iter([]), 404, []
 
+    incoming_url = url
+    incoming_path = urlparse.urlparse(incoming_url).path
+    url = _resolve_masked_url(url)
+
     # 2. Check if this is a private MyEdit S3 URL
     is_myedit_s3 = "cl-aol-media" in url or "cyberlink" in url
     
@@ -4403,10 +4467,18 @@ def proxy_request(url, range_header=None):
             # We look for url_path in result_url or reference_image_urls (raw or url-encoded)
             query_val = f"%{url_path}%"
             query_val_enc = f"%{urlparse.quote(url_path, safe='')}%"
+            inc_val = f"%{incoming_path}%"
+            inc_val_enc = f"%{urlparse.quote(incoming_path, safe='')}%"
             if db.DB_TYPE == 'postgresql':
-                cursor.execute('SELECT token FROM tasks WHERE result_url LIKE %s OR result_url LIKE %s OR reference_image_urls LIKE %s OR reference_image_urls LIKE %s', (query_val, query_val_enc, query_val, query_val_enc))
+                cursor.execute(
+                    'SELECT token FROM tasks WHERE result_url LIKE %s OR result_url LIKE %s OR result_url LIKE %s OR result_url LIKE %s OR reference_image_urls LIKE %s OR reference_image_urls LIKE %s',
+                    (query_val, query_val_enc, inc_val, inc_val_enc, query_val, query_val_enc)
+                )
             else:
-                cursor.execute('SELECT token FROM tasks WHERE result_url LIKE ? OR result_url LIKE ? OR reference_image_urls LIKE ? OR reference_image_urls LIKE ?', (query_val, query_val_enc, query_val, query_val_enc))
+                cursor.execute(
+                    'SELECT token FROM tasks WHERE result_url LIKE ? OR result_url LIKE ? OR result_url LIKE ? OR result_url LIKE ? OR reference_image_urls LIKE ? OR reference_image_urls LIKE ?',
+                    (query_val, query_val_enc, inc_val, inc_val_enc, query_val, query_val_enc)
+                )
             row = cursor.fetchone()
             if row:
                 if isinstance(row, dict):
@@ -4506,7 +4578,8 @@ def proxy_request(url, range_header=None):
                 fwd_headers = {
                     "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36"
                 }
-                resp = requests.get(url, headers=fwd_headers, timeout=60)
+                fetch_url = task_data.get("raw_result_url") if (url == incoming_url and task_data.get("raw_result_url")) else url
+                resp = requests.get(fetch_url, headers=fwd_headers, timeout=60)
                 resp.raise_for_status()
                 raw_bytes = resp.content
 
