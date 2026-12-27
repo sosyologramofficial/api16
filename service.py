@@ -1611,7 +1611,7 @@ AVAILABLE_MODELS = {
             "max_reference_images": 0,
             "supported_modes": ["TextToVideo", "ImageToVideo"],
             "supported_frame_modes": ["single", "startend"],
-            "supported_sizes": ["16:9", "9:16", "1:1", "4:3", "3:4"],
+            "supported_sizes": ["16:9", "9:16"],
             "supported_durations_by_resolution": {
                 "720p": 5,
             },
